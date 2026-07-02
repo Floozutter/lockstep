@@ -1,0 +1,54 @@
+[-1]
+
+# for k >= 0, freeze m_k such that m_k = k
+jns @halt;
+
+# for k < -1, dispatch m_k to count up from 1
+je -1 @preloop;
+copy 1;
+
+@count  # 21 steps per iteration
+nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop; nop;
+inc;                                                  # 20
+jmp @count;                                           # 21
+
+# for k = -1, dispatch m_k to loop for FizzBuzz
+@preloop
+nop;
+
+@loop  # 21 steps per iteration
+copy -2;                                              #  1
+je 101 @halt;                                         #  2
+mod 15;                                               #  3
+jnz @not_fizzbuzz;                                    #  4
+copy 70; putc; copy 105; putc; copy 122; putc; putc;  # 11 'Fizz'
+copy 66; putc; copy 117; putc; copy 122; putc; putc;  # 18 'Buzz'
+copy 10; putc;                                        # 20 '\n'
+jmp @loop;                                            # 21
+
+@not_fizzbuzz
+copy -2;                                              #  5
+mod 3;                                                #  6
+jnz @not_fizz;                                        #  7
+copy 70; putc; copy 105; putc; copy 122; putc; putc;  # 14 'Fizz'
+copy 10; putc;                                        # 16 '\n'
+nop; nop; nop; nop;                                   # 20
+jmp @loop;                                            # 21
+
+@not_fizz
+copy -2;                                              #  8
+mod 5;                                                #  9
+jnz @not_buzz;                                        # 10
+copy 66; putc; copy 117; putc; copy 122; putc; putc;  # 17 'Buzz'
+copy 10; putc;                                        # 19 '\n'
+nop;                                                  # 20
+jmp @loop;                                            # 21
+
+@not_buzz
+copy -2;                                              # 11
+puti;                                                 # 12
+copy 10; putc;                                        # 14 '\n'
+nop; nop; nop; nop; nop; nop;                         # 20
+jmp @loop;                                            # 21
+
+@halt
